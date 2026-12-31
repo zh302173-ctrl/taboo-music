@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>下载 Taboo Music 客户端</title>
+    <link rel="stylesheet" href="all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .download-page {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .download-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .step {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(var(--primary-rgb, 108, 99, 255), 0.3);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: rgba(255,255,255,0.03);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: left;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .feature:hover {
+            background: rgba(var(--primary-rgb, 108, 99, 255), 0.1);
+            border-color: rgba(var(--primary-rgb, 108, 99, 255), 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .feature i {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 15px;
+            background: rgba(var(--primary-rgb, 108, 99, 255), 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        .feature h4 {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        
+        .feature p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+        }
+        
+        /* 改进的下载按钮样式 */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 22px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(var(--primary-rgb, 108, 99, 255), 0.4);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(var(--primary-rgb, 108, 99, 255), 0.6);
+        }
+        
+        .download-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .download-btn i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .download-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(30deg);
+            transition: transform 0.5s;
+        }
+        
+        .download-btn:hover::after {
+            transform: rotate(30deg) translate(20%, 20%);
+        }
+        
+        /* 版本徽章 */
+        .version-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 10px 5px;
+        }
+        
+        /* 返回主页按钮 */
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 16px;
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            background: rgba(var(--primary-rgb, 108, 99, 255), 0.1);
+            border: 1px solid rgba(var(--primary-rgb, 108, 99, 255), 0.2);
+        }
+        
+        .back-home:hover {
+            background: rgba(var(--primary-rgb, 108, 99, 255), 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .back-home i {
+            margin-right: 8px;
+        }
+        
+        /* 系统要求 */
+        .system-requirements {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .download-steps, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .download-page {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .download-btn {
+                padding: 18px 40px;
+                font-size: 18px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container download-page">
+        <h1 style="margin-bottom: 20px; font-size: 2.8rem;">下载 Taboo Music 客户端</h1>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 40px; font-size: 1.2rem;">专为音乐爱好者打造的桌面应用程序，享受更纯净的音乐体验</p>
+        
+        <!-- 主下载按钮 -->
+        <div style="margin: 30px 0;">
+            <a href="https://taboo-1251828390.cos.ap-beijing.myqcloud.com/taboomusic.exe" 
+               class="download-btn"
+               onclick="trackDownload()">
+                <i class="fas fa-download"></i> 立即下载客户端
+            </a>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.5); margin-top: 15px; font-size: 14px;">
+            <i class="fas fa-file-alt"></i> 文件大小：约100MB | 
+            <i class="fas fa-shield-alt"></i> 安全无毒 | 
+            <i class="fas fa-clock"></i> 下载时间约1分钟
+        </p>
+        
+        <!-- 系统要求 -->
+        <div class="system-requirements">
+            <h3><i class="fas fa-desktop"></i> 系统要求</h3>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                <span class="version-badge"><i class="fab fa-windows"></i> Windows 7/10/11</span>
+                <span class="version-badge"><i class="fas fa-memory"></i> 2GB 内存</span>
+                <span class="version-badge"><i class="fas fa-hdd"></i> 200MB 可用空间</span>
+                <span class="version-badge"><i class="fas fa-wifi"></i> 需要网络连接</span>
+            </div>
+        </div>
+        
+        <!-- 下载步骤 -->
+        <h2 style="margin-top: 50px;">简单三步，开始使用</h2>
+        <div class="download-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>下载安装包</h3>
+                <p>点击上方按钮下载 .exe 安装文件</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>运行安装</h3>
+                <p>双击安装程序，按向导提示完成安装</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>开始使用</h3>
+                <p>在桌面或开始菜单启动应用，登录账号</p>
+            </div>
+        </div>
+        
+        <!-- 功能特色 -->
+        <h2 style="margin-top: 80px;">客户端特色功能</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <i class="fas fa-wifi-slash"></i>
+                <h4>离线播放</h4>
+                <p>缓存已播放的音乐，无网络时也能随时聆听您喜欢的歌曲</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-ad"></i>
+                <h4>无广告打扰</h4>
+                <p>纯净的音乐体验，没有任何广告干扰，专注聆听</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-tachometer-alt"></i>
+                <h4>性能优化</h4>
+                <p>资源占用更低，播放更流畅，系统运行更稳定</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-keyboard"></i>
+                <h4>快捷键支持</h4>
+                <p>全局快捷键控制播放/暂停/切歌，提升操作效率</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-palette"></i>
+                <h4>主题自定义</h4>
+                <p>多种主题颜色可选，个性化您的播放界面</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-volume-up"></i>
+                <h4>音效增强</h4>
+                <p>内置均衡器和音效预设，优化听觉体验</p>
+            </div>
+        </div>
+        
+        <!-- 其他平台 -->
+        <div style="margin-top: 70px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <h3><i class="fas fa-laptop-code"></i> 其他版本（开发中）</h3>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <i class="fab fa-apple" style="font-size: 40px; color: rgba(255,255,255,0.5); margin-bottom: 10px;"></i>
+                    <p style="color: rgba(255,255,255,0.5);">macOS 版本</p>
+                    <span style="color: rgba(255,255,255,0.3); font-size: 12px;">即将推出</span>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fab fa-linux" style="font-size: 40px; color: rgba(255,255,255,0.5); margin-bottom: 10px;"></i>
+                    <p style="color: rgba(255,255,255,0.5);">Linux 版本</p>
+                    <span style="color: rgba(255,255,255,0.3); font-size: 12px;">开发中</span>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fab fa-android" style="font-size: 40px; color: rgba(255,255,255,0.5); margin-bottom: 10px;"></i>
+                    <p style="color: rgba(255,255,255,0.5);">移动端版本</p>
+                    <span style="color: rgba(255,255,255,0.3); font-size: 12px;">规划中</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 返回主页 -->
+        <div style="margin-top: 50px;">
+            <a href="index.html" class="back-home">
+                <i class="fas fa-arrow-left"></i> 返回主页
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // 下载统计函数
+        function trackDownload() {
+            // 这里可以添加下载统计代码
+            console.log('用户点击了下载按钮');
+            
+            // 可选：发送统计请求到服务器
+            // fetch('/api/track-download', { method: 'POST' });
+            
+            // 延迟跳转，确保统计代码执行
+            setTimeout(function() {
+                // 这里不需要做任何事，链接会自动跳转
+            }, 100);
+        }
+        
+        // 页面加载完成后的动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为步骤添加延迟动画
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // 为功能特色添加延迟动画
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                setTimeout(() => {
+                    feature.style.opacity = '1';
+                    feature.style.transform = 'translateY(0)';
+                }, 600 + index * 100);
+            });
+        });
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

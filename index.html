@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>taboo在线音乐</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="all.css?v=20261231k">
+    <style>
+        .header-download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #6c63ff, #ff6b9d);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .header-download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
+        }
+        
+        .header-download-btn i {
+            font-size: 18px;
+        }
+        
+       
+        @media (max-width: 768px) {
+            .header-download-btn {
+                top: 15px;
+                right: 15px;
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            
+            .header-download-btn i {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-download-btn {
+                top: 10px;
+                right: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            
+            .header-download-btn span {
+                display: none;
+            }
+            
+            .header-download-btn i {
+                margin: 0;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="download.html" class="header-download-btn" title="下载客户端">
+        <i class="fas fa-download"></i>
+        <span>下载客户端</span>
+    </a>
+    
+    <div id="playLoadingOverlay"><div class="loader-ring"></div><div id="loadingText">正在调配音源...</div></div>
+    <div class="error-message" id="errorMessage"><i class="fas fa-exclamation-triangle"></i><span id="errorText"></span></div>
+
+    <div class="play-mode-menu" id="playModeMenu">
+        <div class="mode-option active" data-mode="single"><div><i class="fas fa-redo"></i> 单曲循环</div><span class="mode-badge">默认</span></div>
+        <div class="mode-option" data-mode="list"><div><i class="fas fa-list-ol"></i> 列表循环</div></div>
+        <div class="mode-option" data-mode="random"><div><i class="fas fa-random"></i> 随机播放</div></div>
+    </div>
+
+    <div class="lyrics-card" id="lyricsCard">
+        <div class="lyrics-header">
+            <span class="lyrics-title"><i class="fas fa-file-alt"></i> 实时歌词</span>
+            <span class="lrc-shift">
+                <button class="lrc-shift-btn" type="button" onclick="bumpLrcShift(-0.5)" title="高亮比人声慢？点这里让歌词提前 0.5 秒">-0.5s</button>
+                <span class="lrc-shift-val" id="lrcShiftVal" onclick="resetLrcShift()" title="点一下归零">0.0s</span>
+                <button class="lrc-shift-btn" type="button" onclick="bumpLrcShift(0.5)" title="高亮比人声快？点这里让歌词延后 0.5 秒">+0.5s</button>
+            </span>
+            <span class="lrc-grip" id="lrcGrip" title="按住这里拖动歌词框"><i class="fas fa-grip-lines"></i></span>
+            <button class="lrc-max" id="lrcMaxBtn" type="button" onclick="toggleLrcMax()" title="歌词最大化 / 还原"><i class="fas fa-expand" id="lrcMaxIcon"></i></button>
+            <button class="close-lyrics" onclick="toggleLyrics()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="lyrics-content" id="lyricsContent"></div>
+    </div>
+
+    <div id="inviteOverlay">
+        <div class="invite-box">
+            <h2>taboo在线音乐</h2>
+            <input type="password" id="inviteCodeInput" placeholder="✨ 输入邀请码 ✨">
+            <button id="inviteBtn">进入音乐空间</button>
+            <p style="margin-top: 15px; color: rgba(255,255,255,0.5); font-size: 12px;">提示：你猜</p>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <div class="header">
+            <h1>taboo 在线音乐</h1>
+            <p style="color: rgba(255,255,255,0.6); margin-top: 10px;">欢迎来到 taboo 在线音乐！在这里，声音没有边界，聆听无需许可。</p>
+        </div>
+        <div class="search-container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="搜索歌曲或歌手...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="three-columns" id="listColumnsContainer"></div>
+    </div>
+
+    <div class="player-panel" id="playerPanel" style="display: none;">
+        <div class="player-content">
+             <div class="player-left">
+                <div class="album-art" id="albumArt"></div>
+                <div class="song-info">
+                    <div class="current-title" id="currentTitle">就绪</div>
+                    <div class="current-artist" id="currentArtist">Ready</div>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="control-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                <button class="control-btn play-btn" id="playBtn"><i class="fas fa-play" id="playIcon"></i></button>
+                <button class="control-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                <button class="control-btn" id="playModeBtn" title="播放模式：单曲循环"><i class="fas fa-redo"></i></button>
+                <button class="control-btn lyrics-btn" id="lyricsBtn" onclick="toggleLyrics()" title="显示 / 隐藏歌词"><i class="fas fa-align-left"></i><span>歌词</span></button>
+            </div>
+            <div class="progress-container">
+                <input type="range" class="progress-bar" id="progressBar" min="0" max="100" value="0">
+                <div class="time-info"><span id="curTime">00:00</span><span id="durTime">00:00</span></div>
+            </div>
+        </div>
+    </div>
+    <audio id="audioPlayer"></audio>
+    <script src="script.js?v=20261231k"></script>
+    <script src="wx.js?v=20261231k"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadBtn = document.querySelector('.header-download-btn');
+            
+            downloadBtn.addEventListener('click', function(e) {
+                // 创建一个点击效果
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size/2;
+                const y = e.clientY - rect.top - size/2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.5);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                // 移除ripple元素
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+                
+                // 可选：跟踪下载按钮点击
+                console.log('用户点击了下载按钮，跳转到下载页面');
+            });
+            
+            // 添加键盘快捷键支持（Ctrl+D 或 Cmd+D）
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                    e.preventDefault();
+                    downloadBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
